@@ -115,6 +115,18 @@
     pointer-events: none;
   }
 
+  /* Home menu uses an in-flow footer so the fixed cluster cannot cover
+     GAME MODES. How to Play is an overlay — show the fixed footer then. */
+  body:not(.atlas-tutorial-open) .atlas-site-footer-home-fixed {
+    display: none;
+  }
+
+  /* With the tab bar gone, drop the credit to the real bottom so it does not
+     sit mid-card. Keep it; How to Play is an info screen. */
+  body.atlas-tutorial-open .atlas-site-footer {
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
   button,
   [role="button"],
   canvas,

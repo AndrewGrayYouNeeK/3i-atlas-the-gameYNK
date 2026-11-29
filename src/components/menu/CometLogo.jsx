@@ -13,7 +13,7 @@ export default function CometLogo({ size = 200, className = '' }) {
     >
       <img
         src="/logo.webp"
-        alt="3i-Atlas The Game"
+        alt="3I/ATLAS™"
         className="w-full h-full object-cover"
         style={{
           mixBlendMode: 'screen',

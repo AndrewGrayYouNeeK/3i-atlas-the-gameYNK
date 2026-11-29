@@ -1,6 +1,6 @@
-# Atlas — The Game
+# Atlas™ — The Game
 
-A strategic stealth campaign. You are **3I/ATLAS** — discovered 1 July 2025 and filed as an interstellar comet. Keep that disguise intact while observatories and probes watch the real trajectory.
+A strategic stealth campaign. You are **3I/ATLAS™** — discovered 1 July 2025 and filed as an interstellar comet. Keep that disguise intact while observatories and probes watch the real trajectory.
 
 ## About
 
@@ -201,4 +201,4 @@ MIT License - see LICENSE file for details
 
 ## Built By
 
-Andrew Gray — YouNeeK
+YouNeeK™ · © 2026 Andrew Gray

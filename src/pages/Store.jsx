@@ -258,7 +258,7 @@ export default function Store({ onBack }) {
         )}
       </div>
 
-      <div className="px-4 pb-10 space-y-6" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 40px)' }}>
+      <div className="px-4 pb-10 space-y-6" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 6.5rem)' }}>
         {refreshing && <div className="py-2 text-center font-orbitron text-[12px] text-violet-300">REFRESHING...</div>}
         {nativeNotice && (
           <div className="rounded-xl px-3 py-2 text-[11px] text-white/70" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>

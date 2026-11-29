@@ -7,7 +7,7 @@ export default function About() {
 
   return (
     <div className="fixed inset-0 overflow-y-auto overscroll-contain font-exo" style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(60,10,120,0.4) 0%, rgba(1,1,12,1) 60%)' }}>
-      <div className="max-w-2xl mx-auto px-5 py-10" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 24px)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 40px)' }}>
+      <div className="max-w-2xl mx-auto px-5 py-10" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 24px)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 5.5rem)' }}>
 
         <button onClick={() => navigate('/')} className="flex items-center gap-2 mb-8 text-white/50 hover:text-white/80 transition-colors">
           <ArrowLeft className="w-4 h-4" />
@@ -19,14 +19,14 @@ export default function About() {
           <div className="font-orbitron text-[11px] tracking-[0.35em] text-violet-400/70 mb-3">ANCIENT INTELLIGENCE PROTOCOL</div>
 
           <h1 className="font-orbitron text-3xl sm:text-4xl font-black text-white mb-2" style={{ textShadow: '0 0 30px rgba(140,80,255,0.7)' }}>
-            About 3i-Atlas
+            About 3I/ATLAS™
           </h1>
 
           <div className="w-16 h-0.5 mb-8" style={{ background: 'linear-gradient(90deg, #7c3aed, transparent)' }} />
 
           <div className="space-y-5 text-white/65 leading-relaxed text-sm sm:text-base">
             <p>
-              <strong className="text-white/90">3i-Atlas: The Game</strong> puts you inside 3I/ATLAS, the interstellar object discovered on 1 July 2025.
+              <strong className="text-white/90">3I/ATLAS™: The Game</strong> puts you inside 3I/ATLAS, the interstellar object discovered on 1 July 2025.
               Publicly it is a comet on a hyperbolic orbit. In this telling the nucleus is a ship, and the coma is the disguise.
             </p>
             <p>
@@ -43,7 +43,7 @@ export default function About() {
               The game features a global leaderboard, unlockable comet skins, and lore fragments that unlock on perfect stealth runs.
             </p>
             <p>
-              <strong className="text-white/90">Who builds it?</strong> 3i-Atlas is designed and built by <span className="text-violet-300">Andrew Gray</span>, an independent developer with a passion for atmospheric game design and generative space aesthetics.
+              <strong className="text-white/90">Who builds it?</strong> 3I/ATLAS™ is designed and built by <span className="text-violet-300">Andrew Gray</span> / <span className="text-violet-300">YouNeeK™</span>, an independent developer with a passion for atmospheric game design and generative space aesthetics.
             </p>
           </div>
 
