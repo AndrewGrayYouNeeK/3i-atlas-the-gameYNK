@@ -28,7 +28,6 @@ const PersistentTabsLayout = () => {
 
   return (
     <>
-      <SiteFooter />
       <AnimatePresence mode="wait">
         {currentPath === '/' && (
           <motion.div key="tab-home" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
@@ -69,20 +68,23 @@ const GameRoute = () => {
 const AppRoutes = () => {
   const location = useLocation();
   return (
-    <Routes location={location}>
-      <Route path="/" element={<PersistentTabsLayout />} />
-      <Route path="/store" element={<PersistentTabsLayout />} />
-      <Route path="/leaderboard" element={<PersistentTabsLayout />} />
-      <Route path="/game" element={<GameRoute />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password" element={<ResetPassword />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/privacy" element={<Privacy />} />
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+    <>
+      <Routes location={location}>
+        <Route path="/" element={<PersistentTabsLayout />} />
+        <Route path="/store" element={<PersistentTabsLayout />} />
+        <Route path="/leaderboard" element={<PersistentTabsLayout />} />
+        <Route path="/game" element={<GameRoute />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
+      <SiteFooter />
+    </>
   );
 };
 
@@ -91,8 +93,17 @@ const AuthenticatedApp = () => {
 
   if (isLoadingAuth) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-background">
+      <div className="fixed inset-0 flex flex-col items-center justify-center gap-5 bg-background">
+        <img
+          src="/logo.webp"
+          alt="3I/ATLAS™"
+          className="w-24 h-24 rounded-full object-cover"
+          style={{ mixBlendMode: 'screen', filter: 'drop-shadow(0 0 22px rgba(140,80,255,0.65))' }}
+        />
+        <h1 className="font-orbitron text-xl font-bold tracking-[0.16em] text-white/90">3I/ATLAS™</h1>
+        <div className="font-orbitron text-[10px] tracking-[0.18em] text-white/40">YouNeeK™</div>
         <div className="w-8 h-8 border-4 border-violet-800 border-t-violet-400 rounded-full animate-spin"></div>
+        <SiteFooter />
       </div>
     );
   }

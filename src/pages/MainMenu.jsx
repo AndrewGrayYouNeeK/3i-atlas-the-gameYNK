@@ -11,11 +11,12 @@ import { api } from '@/api/supabaseApi';
 import { mergeOwnedSkins } from '@/lib/iapLocalOwnership.js';
 import { registerAndroidBackHandler } from '@/lib/androidBackButton.js';
 import { useTouchUi } from '@/lib/touchUi.js';
+import { FooterCluster } from '@/components/navigation/SiteFooter.jsx';
 
 const TUTORIAL_STEPS_DESKTOP = [
   {
     icon: '☄️',
-    title: 'You are 3I/ATLAS',
+    title: 'You are 3I/ATLAS™',
     desc: 'Discovered 1 July 2025, you are filed as an interstellar comet. The ship underneath has to keep that story intact from Chile to the edge of the system.',
     tip: 'Each stage is a real beat on the 2025–2026 trajectory',
   },
@@ -60,7 +61,7 @@ const DESKTOP_KEYS = [
 const TUTORIAL_STEPS_TOUCH = [
   {
     icon: '☄️',
-    title: 'You are 3I/ATLAS',
+    title: 'You are 3I/ATLAS™',
     desc: 'Discovered 1 July 2025, you are filed as an interstellar comet. The ship underneath has to keep that story intact from Chile to the edge of the system.',
     tip: 'Each stage is a real beat on the 2025–2026 trajectory',
   },
@@ -239,11 +240,16 @@ export default function MainMenu({ onStartGame }) {
             <CometLogo size={200} />
           </motion.div>
 
-          <div className="text-xs tracking-widest mt-1 mb-1" style={{ color: 'rgba(255,255,255,0.25)', fontFamily: "'Exo 2', sans-serif" }}>
+          <h1 className="font-orbitron text-2xl sm:text-3xl font-black text-white tracking-[0.14em] mt-1" style={{ textShadow: '0 0 30px rgba(140,80,255,0.7)' }}>
+            3I/ATLAS™
+          </h1>
+          <div className="text-xs tracking-widest mt-2 mb-1" style={{ color: 'rgba(255,255,255,0.25)', fontFamily: "'Exo 2', sans-serif" }}>
             by <span style={{ color: 'rgba(200,180,255,0.45)' }}>Andrew Gray</span>
+            <span className="text-white/20"> · </span>
+            <span style={{ color: 'rgba(200,180,255,0.45)' }}>YouNeeK™</span>
           </div>
           <p className="text-sm text-white/50 mt-2 max-w-md mx-auto leading-relaxed">
-            You are 3I/ATLAS. To the sky you are an interstellar comet. Keep the coma, the tail, and the trajectory boring — from the night you are discovered until you leave the solar system.
+            You are 3I/ATLAS™. To the sky you are an interstellar comet. Keep the coma, the tail, and the trajectory boring — from the night you are discovered until you leave the solar system.
           </p>
         </motion.div>
 
@@ -486,6 +492,8 @@ export default function MainMenu({ onStartGame }) {
             </div>
           ))}
         </motion.div>
+
+        <FooterCluster className="mt-4 mb-2" />
       </div>
 
       {/* ── TUTORIAL MODAL ── */}

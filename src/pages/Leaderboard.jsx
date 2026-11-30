@@ -70,7 +70,7 @@ export default function Leaderboard({ onBack }) {
         </div>
       </div>
 
-      <div className="px-4 pb-8 space-y-2">
+      <div className="px-4 pb-28 space-y-2">
         {refreshing && <div className="py-2 text-center font-orbitron text-[10px] text-sky-300">REFRESHING...</div>}
         {scores.map((entry, index) => (
           <motion.div key={entry.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 rounded-2xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
