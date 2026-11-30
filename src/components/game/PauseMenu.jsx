@@ -25,7 +25,7 @@ export default function PauseMenu({ onResume, onRestart, onMainMenu, craft }) {
         <div className="p-7 text-center">
           <img
             src="/logo.webp"
-            alt="3I/ATLAS™"
+            alt="3I/ATLAS"
             className="w-14 h-14 mx-auto mb-4 rounded-full object-cover"
             style={{
               mixBlendMode: 'screen',

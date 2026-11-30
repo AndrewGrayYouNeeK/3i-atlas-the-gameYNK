@@ -96,11 +96,11 @@ const AuthenticatedApp = () => {
       <div className="fixed inset-0 flex flex-col items-center justify-center gap-5 bg-background">
         <img
           src="/logo.webp"
-          alt="3I/ATLAS™"
+          alt="3I/ATLAS"
           className="w-24 h-24 rounded-full object-cover"
           style={{ mixBlendMode: 'screen', filter: 'drop-shadow(0 0 22px rgba(140,80,255,0.65))' }}
         />
-        <h1 className="font-orbitron text-xl font-bold tracking-[0.16em] text-white/90">3I/ATLAS™</h1>
+        <h1 className="font-orbitron text-xl font-bold tracking-[0.16em] text-white/90">3I/ATLAS</h1>
         <div className="font-orbitron text-[10px] tracking-[0.18em] text-white/40">YouNeeK™</div>
         <div className="w-8 h-8 border-4 border-violet-800 border-t-violet-400 rounded-full animate-spin"></div>
         <SiteFooter />
