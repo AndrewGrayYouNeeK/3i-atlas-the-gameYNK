@@ -24,13 +24,13 @@ export default function Privacy() {
 
           <div className="w-16 h-0.5 mb-8" style={{ background: 'linear-gradient(90deg, #7c3aed, transparent)' }} />
 
-          <p className="text-white/40 text-xs mb-8">Last updated: 10 November 2026 · Applies to 3I/ATLAS™ on the web and native apps</p>
+          <p className="text-white/40 text-xs mb-8">Last updated: 10 November 2026 · Applies to 3I/ATLAS on the web and native apps</p>
 
           <div className="space-y-6 text-white/55 text-sm leading-relaxed">
             <section>
               <h2 className="font-orbitron text-xs tracking-widest text-white/80 mb-2">WHO WE ARE</h2>
               <p>
-                3I/ATLAS™ (“the Game”) is an independent game by Andrew Gray / YouNeeK™.
+                3I/ATLAS (“the Game”) is an independent game by Andrew Gray / YouNeeK™.
                 Contact: <a className="text-violet-300 hover:text-violet-200" href="mailto:hello@3iatlas.com">hello@3iatlas.com</a>.
                 Website: <a className="text-violet-300 hover:text-violet-200" href="https://3iatlasgame.xyz">https://3iatlasgame.xyz</a>.
               </p>
