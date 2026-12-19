@@ -28,7 +28,7 @@ export const CAMPAIGN_STAGES = [
     controls: STEER,
     meters: ['coma', 'tail', 'anomaly', 'catalog'],
     starseedsNeed: 1,
-    starseeds: [{ x: 400, y: 920, r: 130 }],
+    starseeds: [{ x: 430, y: 870, r: 170 }],
     worldW: 2800,
     worldH: 1600,
     sky: { top: '#050414', mid: '#120a18', bottom: '#1a0c06', nebula: '90, 50, 20' },
