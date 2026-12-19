@@ -124,7 +124,15 @@ export default function Game({ levelId: initialLevel = 0, difficulty = 'medium',
     const updatedTotal = totalScore + s;
     setTotalScore(updatedTotal);
     if (totalScoreRef) totalScoreRef.current = updatedTotal;
-    setPostRunStats({ score: s, detection: d, cover: Math.max(0, 100 - d) });
+    const seedsFound = engineRef.current?.run?.starseedsFound ?? 0;
+    const seedsNeed = engineRef.current?.run?.starseedsNeed ?? 0;
+    setPostRunStats({
+      score: s,
+      detection: d,
+      cover: Math.max(0, 100 - d),
+      starseedsFound: seedsFound,
+      starseedsNeed: seedsNeed,
+    });
 
     try {
       const me = await api.auth.me();
@@ -247,6 +255,8 @@ export default function Game({ levelId: initialLevel = 0, difficulty = 'medium',
                   <span><kbd className="text-white/75">WASD</kbd> / <kbd className="text-white/75">ARROWS</kbd> STEER</span>
                   <span className="text-white/20">·</span>
                   <span><kbd className="text-white/75">CLICK + DRAG</kbd> STEER</span>
+                  <span className="text-white/20">·</span>
+                  <span><kbd className="text-white/75">T</kbd> SCAN</span>
                   <span className="text-white/20">·</span>
                   <span><kbd className="text-white/75">ESC</kbd> PAUSE</span>
                 </div>
