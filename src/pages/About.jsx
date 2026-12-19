@@ -16,7 +16,7 @@ export default function About() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
 
-          <div className="font-orbitron text-[11px] tracking-[0.35em] text-violet-400/70 mb-3">ANCIENT INTELLIGENCE PROTOCOL</div>
+          <div className="font-orbitron text-[11px] tracking-[0.35em] text-violet-400/70 mb-3">REPTILIAN CREW PROTOCOL</div>
 
           <h1 className="font-orbitron text-3xl sm:text-4xl font-black text-white mb-2" style={{ textShadow: '0 0 30px rgba(140,80,255,0.7)' }}>
             About 3I/ATLAS™
@@ -26,21 +26,21 @@ export default function About() {
 
           <div className="space-y-5 text-white/65 leading-relaxed text-sm sm:text-base">
             <p>
-              <strong className="text-white/90">3I/ATLAS™: The Game</strong> puts you inside 3I/ATLAS, the interstellar object discovered on 1 July 2025.
-              Publicly it is a comet on a hyperbolic orbit. In this telling the nucleus is a ship, and the coma is the disguise.
+              <strong className="text-white/90">3I/ATLAS™: The Game</strong> puts you in the reptilian crew of 3I/ATLAS — the interstellar object humans “discovered” on 1 July 2025.
+              Publicly it is a comet on a hyperbolic orbit. Under the ice it is your ship. The coma is the disguise. The mission is twofold: stay hidden from Earth’s telescopes, and locate starseeds — star-origin souls scattered among humans.
             </p>
             <p>
               You manage the disguise while real instruments look: the ATLAS survey, Hubble and JWST, Mars orbiters, solar coronagraphs, the perihelion jet window near 1.36 AU, the post-perihelion fade, the Jupiter passage, and the outbound hyperbola.
-              Coma, tail alignment, brightness, and non-gravitational acceleration each have a band a comet is allowed to occupy. Leave the band while someone is watching and suspicion climbs.
+              Leave a natural comet band while someone is watching and suspicion climbs. Hold Scan near emerald signals to lock starseeds without breaking cover.
             </p>
             <p>
-              Each stage opens with a short public-record briefing and a classified ship log. The dates follow the published timeline. The conspiracy is the game.
+              Each stage opens with Earth’s public record and a classified reptilian crew log. The dates follow the published timeline. The conspiracy is the game.
             </p>
             <p>
-              <strong className="text-white/90">Who is this game for?</strong> Players who want a stealth strategy pass along a real trajectory. Easy widens the disguise bands. Hard narrows them and makes suspicion stick.
+              <strong className="text-white/90">Who is this game for?</strong> Players who want a stealth strategy pass along a real trajectory — hide from humans, harvest starseeds, leave as ice. Easy widens the disguise bands. Hard narrows them and makes suspicion stick.
             </p>
             <p>
-              The game features a global leaderboard, unlockable comet skins, and lore fragments that unlock on perfect stealth runs.
+              The game features a global leaderboard, unlockable camouflage skins, and lore fragments that unlock on perfect stealth runs.
             </p>
             <p>
               <strong className="text-white/90">Who builds it?</strong> 3I/ATLAS™ is designed and built by <span className="text-violet-300">Andrew Gray</span> / <span className="text-violet-300">YouNeeK™</span>, an independent developer with a passion for atmospheric game design and generative space aesthetics.

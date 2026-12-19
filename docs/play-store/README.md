@@ -3,6 +3,8 @@
 Android project: `android/` (Capacitor). Application ID: `com.youneek.atlas3i`.  
 Display name on launcher / Play: **3iAtlas: The Game**.
 
+Listing premise (do not rename the app): you are the reptilian crew of 3I/ATLAS. Hide from Earth’s telescopes, look like a natural comet, and scan for starseeds. Full web/App Store copy lives in `README.md` and `docs/app-store/LISTING.md`.
+
 Full owner checklist: **[SETUP.md](./SETUP.md)**.
 
 ## Release build

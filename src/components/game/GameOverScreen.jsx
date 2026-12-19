@@ -33,25 +33,25 @@ export default function GameOverScreen({ levelId, reason, onRetry, onMainMenu, c
           </motion.div>
 
           <div className="font-orbitron text-[9px] tracking-[0.35em] mb-1.5" style={{ color: 'rgba(248,113,113,0.7)' }}>
-            {isCollision ? 'IMPACT DETECTED' : 'IDENTITY COMPROMISED'}
+            {isCollision ? 'IMPACT DETECTED' : 'HUMANS SAW THROUGH YOU'}
           </div>
           <h2 className="font-orbitron text-3xl font-black mb-3" style={{ color: '#f87171', textShadow: '0 0 24px rgba(248,113,113,0.6)' }}>
             {isCollision ? 'COLLISION' : 'DETECTED'}
           </h2>
           <p className="text-sm leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: "'Exo 2', sans-serif" }}>
             {isCollision
-              ? `${craft?.shortName || '3I/ATLAS'} met a planet. A comet does not do that. The passage is over.`
-              : 'The disguise failed. Some instrument resolved a hull, a burn, or a spectrum that ice does not make. 3I/ATLAS is no longer just a comet.'
+              ? `${craft?.shortName || '3I/ATLAS'} met a planet. A comet does not do that. The reptilian pass is over.`
+              : 'Earth’s instruments resolved a hull, a burn, or a spectrum ice does not make. The watchers know 3I/ATLAS is not just a comet — and the starseed hunt stalls.'
             }
           </p>
 
           {/* Debrief card */}
           <div className="text-left px-4 py-3 rounded-2xl mb-6" style={{ background: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.15)' }}>
-            <div className="font-orbitron text-[8px] tracking-widest mb-1.5" style={{ color: 'rgba(248,113,113,0.6)' }}>DEBRIEF</div>
+            <div className="font-orbitron text-[8px] tracking-widest mb-1.5" style={{ color: 'rgba(248,113,113,0.6)' }}>CREW DEBRIEF</div>
             <p className="text-[11px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: "'Exo 2', sans-serif" }}>
               {isCollision
                 ? 'Mars and Jupiter will pull. Stay in the corridor a real comet would fly.'
-                : 'Watch the green bands. Coast while a telescope is locked on you. Correct the disguise when it looks away.'}
+                : 'Watch the green bands. Coast while humans lock on. Scan for starseeds in the gaps — never while suspicion is climbing.'}
             </p>
           </div>
 

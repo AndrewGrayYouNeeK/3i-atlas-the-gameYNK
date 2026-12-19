@@ -61,6 +61,15 @@ export function createRun(stageId, difficultyId = 'medium', options = {}) {
     phase: i,
   }));
 
+  const starseedMarks = (stage.starseeds || []).map((s, i) => ({
+    id: i,
+    x: s.x,
+    y: s.y,
+    r: s.r || 100,
+    collected: false,
+  }));
+  const starseedsNeed = stage.starseedsNeed ?? starseedMarks.length;
+
   return {
     stage,
     diff: { ...diff, drift },
@@ -98,6 +107,11 @@ export function createRun(stageId, difficultyId = 'medium', options = {}) {
     corridor: 1,
     occulted: false,
     surveyed: false,
+    starseedMarks,
+    starseedsNeed,
+    starseedsFound: 0,
+    scanProgress: 0,
+    nearStarseed: false,
     objectiveText: stage.objective,
     alert: '',
     watchedBy: [],
@@ -346,13 +360,60 @@ function loseIfBurned(run) {
   }
 }
 
+function seedsReady(run) {
+  return run.starseedsNeed <= 0 || run.starseedsFound >= run.starseedsNeed;
+}
+
+function withSeedObjective(run, base) {
+  if (run.starseedsNeed <= 0) return base;
+  return `${base}  ·  starseeds ${run.starseedsFound}/${run.starseedsNeed}`;
+}
+
+function stepStarseeds(run, input, dt) {
+  if (!run.starseedMarks.length) {
+    run.nearStarseed = false;
+    return;
+  }
+  let nearest = null;
+  let nearestD = Infinity;
+  for (const mark of run.starseedMarks) {
+    if (mark.collected) continue;
+    const d = hypot(run.x - mark.x, run.y - mark.y);
+    if (d < nearestD) {
+      nearestD = d;
+      nearest = mark;
+    }
+  }
+  run.nearStarseed = Boolean(nearest && nearestD < (nearest.r || 100));
+  const scanning = Boolean(input.scan);
+  if (run.nearStarseed && nearest) {
+    if (scanning) {
+      run.scanProgress = Math.min(1, run.scanProgress + dt / 0.9);
+      if (!run.alert) run.alert = 'Locking starseed signal…';
+      if (run.scanProgress >= 1) {
+        nearest.collected = true;
+        run.starseedsFound += 1;
+        run.score += 350;
+        run.scanProgress = 0;
+        run.alert = 'Starseed locked';
+      }
+    } else {
+      run.scanProgress = Math.max(0, run.scanProgress - dt * 0.55);
+      if (!run.alert) run.alert = 'Starseed signal nearby — hold Scan';
+    }
+  } else {
+    run.scanProgress = Math.max(0, run.scanProgress - dt * 0.7);
+  }
+}
+
 function gateHold(run, ready) {
   const gate = run.stage.gate;
   if (!gate) return;
   const d = hypot(run.x - gate.x, run.y - gate.y);
   run.nearGate = d < gate.r * 1.45;
   if (d >= gate.r) return;
-  if (ready && run.status === 'play') {
+  const allReady = ready && seedsReady(run);
+  if (allReady && run.status === 'play') {
     run.status = 'win';
     run.winReady = true;
     return;
@@ -364,7 +425,11 @@ function gateHold(run, ready) {
   const dy = gate.y - run.y;
   run.x -= dx * 0.04;
   run.y -= dy * 0.04;
-  if (!run.alert) run.alert = gate.block;
+  if (!run.alert) {
+    run.alert = !seedsReady(run)
+      ? `Starseeds ${run.starseedsFound}/${run.starseedsNeed} — Scan the signals`
+      : gate.block;
+  }
 }
 
 function stepSurvey(run, dt, seeing) {
@@ -385,9 +450,12 @@ function stepSurvey(run, dt, seeing) {
     relieve(run, 6, dt);
   }
   run.progress = run.catalog;
-  run.objectiveText = run.catalog < 1
-    ? `Be catalogued as a comet  ·  ${Math.round(run.catalog * 100)}%`
-    : 'Catalogued. Clear the outbound gate.';
+  run.objectiveText = withSeedObjective(
+    run,
+    run.catalog < 1
+      ? `Be catalogued as a comet  ·  ${Math.round(run.catalog * 100)}%`
+      : 'Catalogued. Clear the outbound gate.',
+  );
   gateHold(run, run.catalog >= 1 && anomBad < 0.25);
 }
 
@@ -404,7 +472,11 @@ function stepObservatory(run, input, dt) {
 
   const idx = run.activeObs;
   if (idx >= run.observers.length) {
-    run.status = 'win';
+    if (seedsReady(run) && run.status === 'play') run.status = 'win';
+    else if (!seedsReady(run)) {
+      run.objectiveText = withSeedObjective(run, 'Telescopes satisfied — finish starseed scans');
+      if (!run.alert) run.alert = `Starseeds ${run.starseedsFound}/${run.starseedsNeed} — hold Scan near the glows`;
+    }
     return;
   }
   const obs = run.observers[idx];
@@ -448,10 +520,13 @@ function stepObservatory(run, input, dt) {
   const frac = (run.activeObs + clamp(run.lockT / run.lockNeed, 0, 1)) / run.observers.length;
   run.progress = frac;
   const names = ['Hubble dwell', 'JWST spectrum', 'Ground confirmation'];
-  run.objectiveText = run.activeObs >= run.observers.length
-    ? 'All three telescopes satisfied.'
-    : `${names[run.activeObs] || 'Dwell'}  ·  ${Math.round(clamp(run.lockT / run.lockNeed, 0, 1) * 100)}%`;
-  if (run.activeObs >= run.observers.length && run.status === 'play') run.status = 'win';
+  run.objectiveText = withSeedObjective(
+    run,
+    run.activeObs >= run.observers.length
+      ? 'All three telescopes satisfied.'
+      : `${names[run.activeObs] || 'Dwell'}  ·  ${Math.round(clamp(run.lockT / run.lockNeed, 0, 1) * 100)}%`,
+  );
+  if (run.activeObs >= run.observers.length && seedsReady(run) && run.status === 'play') run.status = 'win';
 }
 
 function stepMars(run, dt, imaging) {
@@ -484,7 +559,10 @@ function stepMars(run, dt, imaging) {
   }
 
   run.progress = clamp(run.flyby / run.stage.flybyNeed, 0, 1);
-  run.objectiveText = `Mars arc ${Math.round(run.progress * 100)}%  ·  corridor ${Math.round(corridor * 100)}%`;
+  run.objectiveText = withSeedObjective(
+    run,
+    `Mars arc ${Math.round(run.progress * 100)}%  ·  corridor ${Math.round(corridor * 100)}%`,
+  );
   const ready = run.flyby >= run.stage.flybyNeed && run.anomaly < 0.55 && (corridor > 0.7 || departingArc);
   gateHold(run, ready);
 }
@@ -528,7 +606,10 @@ function stepConjunction(run, dt, steer, burn) {
   const span = run.stage.gate.x - run.stage.start.x;
   run.progress = clamp((run.x - run.stage.start.x) / span, 0, 1);
   const eOk = run.ephemeris <= run.stage.ephemerisCap;
-  run.objectiveText = `${occulted ? 'OCCULTED' : 'EARTH CAN SEE'}  ·  ephemeris ${Math.round(run.ephemeris * 100)}%`;
+  run.objectiveText = withSeedObjective(
+    run,
+    `${occulted ? 'OCCULTED' : 'EARTH CAN SEE'}  ·  ephemeris ${Math.round(run.ephemeris * 100)}%`,
+  );
   if (!eOk) run.alert = run.alert || 'Ephemeris drifting — coast';
   gateHold(run, eOk && run.anomaly < run.stage.anomalyCap + 0.08);
 }
@@ -554,7 +635,10 @@ function stepPerihelion(run, dt) {
     run.alert = '';
   }
   run.progress = lane.p;
-  run.objectiveText = `A1 ${run.a1.toFixed(2)}  ·  window ${lo.toFixed(2)}–${hi.toFixed(2)}`;
+  run.objectiveText = withSeedObjective(
+    run,
+    `A1 ${run.a1.toFixed(2)}  ·  window ${lo.toFixed(2)}–${hi.toFixed(2)}`,
+  );
   const ready = aErr < 0.08 && lane.err < lane.half * 1.15;
   gateHold(run, ready && run.progress > 0.82);
 }
@@ -603,7 +687,10 @@ function stepCurve(run, input, dt) {
     run.coma = clamp(run.coma + 0.12, 0, 1);
   }
   run.progress = clamp(run.curveMatch / run.curveNeed, 0, 1);
-  run.objectiveText = `Fade match ${Math.round(run.progress * 100)}%  ·  target coma ${Math.round(run.targetBrightness * 100)}`;
+  run.objectiveText = withSeedObjective(
+    run,
+    `Fade match ${Math.round(run.progress * 100)}%  ·  target coma ${Math.round(run.targetBrightness * 100)}`,
+  );
   gateHold(run, run.curveMatch >= run.curveNeed);
 }
 
@@ -639,7 +726,10 @@ function stepJupiter(run, dt) {
 
   const gate = run.stage.gate;
   run.progress = clamp((run.x - run.stage.start.x) / (gate.x - run.stage.start.x), 0, 1);
-  run.objectiveText = `Flyby  ·  ion ragged ${Math.round((1 - run.coherence) * 100)}%  ·  radio ${Math.round(run.radio * 100)}`;
+  run.objectiveText = withSeedObjective(
+    run,
+    `Flyby  ·  ion ragged ${Math.round((1 - run.coherence) * 100)}%  ·  radio ${Math.round(run.radio * 100)}`,
+  );
   const ready = run.x > m.x + 240 && d > m.inner && run.coherence < 0.62 && run.radio < 0.3;
   gateHold(run, ready);
 }
@@ -669,9 +759,12 @@ function stepDeparture(run, dt) {
   }
   const span = s.gate.x - s.start.x;
   run.progress = clamp((run.x - s.start.x) / span, 0, 1);
-  run.objectiveText = on
-    ? 'Final survey watching — stay faint'
-    : `Departure ${Math.round(run.progress * 100)}%  ·  fade the coma`;
+  run.objectiveText = withSeedObjective(
+    run,
+    on
+      ? 'Final survey watching — stay faint'
+      : `Departure ${Math.round(run.progress * 100)}%  ·  fade the coma`,
+  );
   const ready = comaErr < 0.12 && run.anomaly < s.anomalyCap + 0.1;
   gateHold(run, ready);
 }
@@ -766,11 +859,13 @@ const marsMod = run.t % run.stage.imagePeriod;
   }
 
   markObservers(run);
+  stepStarseeds(run, input, stepDt);
   loseIfBurned(run);
 
   if (run.status === 'win') {
     const stealth = Math.round((1 - run.suspicion / 100) * 4200);
-    run.score += 900 + Math.max(0, stealth);
+    const seedBonus = run.starseedsFound * 180;
+    run.score += 900 + Math.max(0, stealth) + seedBonus;
   }
   return run;
 }
@@ -805,6 +900,10 @@ export function hudSnapshot(run) {
     corridor: run.corridor,
     surveyed: run.surveyed,
     outburstUsed: run.outburstUsed,
+    starseedsFound: run.starseedsFound,
+    starseedsNeed: run.starseedsNeed,
+    scanProgress: run.scanProgress,
+    nearStarseed: run.nearStarseed,
     objective: run.objectiveText,
     alert: run.alert,
     watchedBy: run.watchedBy.slice(),

@@ -7,7 +7,7 @@ Use these fields in App Store Connect. Screenshots: `docs/app-store/screenshots/
 | Field | Value |
 |-------|--------|
 | App Name | 3I/ATLAS |
-| Subtitle (30 chars) | Stealth comet campaign |
+| Subtitle (30 chars) | Hide. Hunt starseeds. |
 | Bundle ID | `com.youneek.atlas3i` |
 | Primary Category | Games |
 | Secondary Category | Strategy (or Simulation) |
@@ -17,18 +17,19 @@ Use these fields in App Store Connect. Screenshots: `docs/app-store/screenshots/
 
 ## Promotional text (170 chars, changeable anytime)
 
-Keep the comet disguise intact while Earth watches the real 2025–2026 trajectory of 3I/ATLAS. Eight stealth stages. Touch controls. Play offline.
+Pilot the reptilian crew of 3I/ATLAS. Hide from Earth’s telescopes, look like a comet, and scan for starseeds. Eight stealth stages. Touch controls. Offline.
 
 ## Description
 
-You are **3I/ATLAS** — discovered 1 July 2025 and filed as an interstellar comet. Keep that disguise intact while observatories and probes watch the real trajectory.
+You are the **reptilian crew** of **3I/ATLAS** — a disguised comet-ship humans filed as an interstellar object on 1 July 2025. Stay hidden from Earth’s telescopes, keep looking like a natural comet, and scan the planet for starseeds.
 
-The public record is the timeline: ATLAS at Río Hurtado, Hubble and JWST, the Mars passage, solar conjunction, perihelion near 1.36 AU, the morning-sky fade, the Jupiter region, and the hyperbolic exit. The ship log is the game.
+The public record is the timeline: ATLAS at Río Hurtado, Hubble and JWST, the Mars passage, solar conjunction, perihelion near 1.36 AU, the morning-sky fade, the Jupiter region, and the hyperbolic exit. The classified crew log is the game.
 
 **Features**
 • Eight stages along the 2025–2026 trajectory  
 • Disguise meters: coma, ion/dust tail, trajectory anomaly, spectrum, A1 jet window, ephemeris  
-• Briefings split into public record and classified ship log  
+• Briefings split into Earth’s public record and a classified reptilian crew log  
+• Starseed scan: hold Scan near emerald signals  
 • Suspicion / detection that ends the run at 100%  
 • Easy / Medium / Hard  
 • On-screen joystick and action buttons (no keyboard needed)  
@@ -41,11 +42,11 @@ Privacy: https://3iatlasgame.xyz/privacy
 
 ## Keywords (100 chars max, comma-separated)
 
-comet,stealth,space,atlas,strategy,interstellar,campaign,touch,offline,simulation
+comet,stealth,space,atlas,starseed,alien,reptilian,strategy,offline,touch
 
 ## What’s New (1.0.0)
 
-Initial App Store release of 3I/ATLAS — the stealth comet campaign with full touch controls and offline play.
+Initial App Store release of 3I/ATLAS — a reptilian crew, a comet disguise, a starseed hunt, full touch controls, and offline play.
 
 ## URLs
 
