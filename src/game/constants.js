@@ -15,7 +15,7 @@ export const CRAFT = {
     shortName: '3I/ATLAS',
     designation: '3I/ATLAS',
     hudLabel: '3I / ATLAS',
-    actLabel: 'ACT II · INFILTRATION',
+    actLabel: 'ACT II · REPTILIAN PASS',
     trailColor: '232,210,176',
     coreColor: '#6e6054',
     glowColor: '#c8b8a0',
@@ -159,12 +159,12 @@ export const EYES = {
 };
 
 export const SKINS = [
-  { id: 'default', name: 'ICY ATLAS', desc: 'Dirty-ice nucleus, sunward coma, dust + ion tails', price: 0, unlockType: 'free', coreColor: '#6e6054', glowColor: '#c8b8a0', trailColor: '232,210,176', nucleusLight: '#c8c0b4' },
-  { id: 'fire_comet', name: 'FIRE COMET', desc: 'Orange/red trail with ember particles', price: 0.99, priceId: 'price_skin_fire_comet', unlockType: 'stripe', coreColor: '#ff6622', glowColor: '#ff3300', trailColor: '255,100,20', nucleusLight: '#ff9955' },
-  { id: 'dark_matter', name: 'DARK MATTER', desc: 'Black body, purple glow, distortion effect', price: 1.99, priceId: 'price_skin_dark_matter', unlockType: 'stripe', coreColor: '#110022', glowColor: '#9900ff', trailColor: '180,0,255', nucleusLight: '#440066' },
-  { id: 'neon_ghost', name: 'NEON GHOST', desc: 'Transparent body, electric blue outline, ghost trail', price: 2.99, priceId: 'price_skin_neon_ghost', unlockType: 'stripe', coreColor: '#001133', glowColor: '#00aaff', trailColor: '0,200,255', nucleusLight: '#003366' },
-  { id: 'golden_atlas', name: 'GOLDEN ATLAS', desc: 'Gold core, particle burst trail, glowing crown', price: 4.99, priceId: 'price_skin_golden_atlas', unlockType: 'stripe', coreColor: '#ffcc00', glowColor: '#ffaa00', trailColor: '255,200,0', nucleusLight: '#ffe066' },
-  { id: 'void_reaper', name: 'VOID REAPER', desc: 'Black hole aesthetic, warping space trail, ultra rare', price: 9.99, priceId: 'price_skin_void_reaper', unlockType: 'stripe', coreColor: '#000005', glowColor: '#ff0066', trailColor: '120,0,80', nucleusLight: '#220011' },
+  { id: 'default', name: 'ICY ATLAS', desc: 'Default comet camouflage — dirty ice over a reptilian hull', price: 0, unlockType: 'free', coreColor: '#6e6054', glowColor: '#c8b8a0', trailColor: '232,210,176', nucleusLight: '#c8c0b4' },
+  { id: 'fire_comet', name: 'FIRE COMET', desc: 'Hot perihelion paint — ember trail for bold passes', price: 0.99, priceId: 'price_skin_fire_comet', unlockType: 'stripe', coreColor: '#ff6622', glowColor: '#ff3300', trailColor: '255,100,20', nucleusLight: '#ff9955' },
+  { id: 'dark_matter', name: 'DARK MATTER', desc: 'Deep-void cloak — harder for human eyes to resolve', price: 1.99, priceId: 'price_skin_dark_matter', unlockType: 'stripe', coreColor: '#110022', glowColor: '#9900ff', trailColor: '180,0,255', nucleusLight: '#440066' },
+  { id: 'neon_ghost', name: 'NEON GHOST', desc: 'Ghost-edge camouflage — electric outline, soft trail', price: 2.99, priceId: 'price_skin_neon_ghost', unlockType: 'stripe', coreColor: '#001133', glowColor: '#00aaff', trailColor: '0,200,255', nucleusLight: '#003366' },
+  { id: 'golden_atlas', name: 'GOLDEN ATLAS', desc: 'Royal crew livery — gold core, starseed-hunt prestige', price: 4.99, priceId: 'price_skin_golden_atlas', unlockType: 'stripe', coreColor: '#ffcc00', glowColor: '#ffaa00', trailColor: '255,200,0', nucleusLight: '#ffe066' },
+  { id: 'void_reaper', name: 'VOID REAPER', desc: 'Ultra-rare warping trail — for crews who never get caught', price: 9.99, priceId: 'price_skin_void_reaper', unlockType: 'stripe', coreColor: '#000005', glowColor: '#ff0066', trailColor: '120,0,80', nucleusLight: '#220011' },
 ];
 
 export const POWERUPS = [
@@ -188,7 +188,7 @@ export const PHYSICS = {
 };
 
 export const DIFFICULTIES = {
-  easy: { id: 'easy', label: 'EASY', color: '#34d399', borderColor: 'rgba(52,211,153,0.5)', bg: 'rgba(52,211,153,0.1)', glow: 'rgba(52,211,153,0.3)', speedMult: 0.55, threatSpeedMult: 0.45, detectionMult: 0.3, worldLengthMult: 0.9, description: 'Wider disguise bands. Suspicion fades quickly.' },
-  medium: { id: 'medium', label: 'MEDIUM', color: '#fbbf24', borderColor: 'rgba(251,191,36,0.5)', bg: 'rgba(251,191,36,0.1)', glow: 'rgba(251,191,36,0.3)', speedMult: 1.0, threatSpeedMult: 1.0, detectionMult: 1.0, worldLengthMult: 1.0, description: 'The intended watch. Hold the published bands.' },
-  hard: { id: 'hard', label: 'HARD', color: '#f87171', borderColor: 'rgba(248,113,113,0.5)', bg: 'rgba(248,113,113,0.1)', glow: 'rgba(248,113,113,0.3)', speedMult: 1.0, threatSpeedMult: 0.72, detectionMult: 1.2, worldLengthMult: 1.9, description: 'Narrow bands. Suspicion sticks. Drift is faster.' },
+  easy: { id: 'easy', label: 'EASY', color: '#34d399', borderColor: 'rgba(52,211,153,0.5)', bg: 'rgba(52,211,153,0.1)', glow: 'rgba(52,211,153,0.3)', speedMult: 0.55, threatSpeedMult: 0.45, detectionMult: 0.3, worldLengthMult: 0.9, description: 'Wider comet bands. Human suspicion fades quickly.' },
+  medium: { id: 'medium', label: 'MEDIUM', color: '#fbbf24', borderColor: 'rgba(251,191,36,0.5)', bg: 'rgba(251,191,36,0.1)', glow: 'rgba(251,191,36,0.3)', speedMult: 1.0, threatSpeedMult: 1.0, detectionMult: 1.0, worldLengthMult: 1.0, description: 'The intended watch. Hold the bands. Hunt the seeds.' },
+  hard: { id: 'hard', label: 'HARD', color: '#f87171', borderColor: 'rgba(248,113,113,0.5)', bg: 'rgba(248,113,113,0.1)', glow: 'rgba(248,113,113,0.3)', speedMult: 1.0, threatSpeedMult: 0.72, detectionMult: 1.2, worldLengthMult: 1.9, description: 'Narrow bands. Suspicion sticks. Watchers rarely blink.' },
 };

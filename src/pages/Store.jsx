@@ -25,7 +25,7 @@ import {
 const POWERUP_META = {
   gravity_shield: { icon: Shield, color: '#34d399', desc: 'Nullifies one gravity pull' },
   probe_scrambler: { icon: Zap, color: '#fbbf24', desc: 'Disables all probes briefly' },
-  stealth_cloak: { icon: Eye, color: '#c084fc', desc: 'Emergency stealth surge' },
+  stealth_cloak: { icon: Eye, color: '#c084fc', desc: 'Emergency cloak surge vs human locks' },
 };
 
 export default function Store({ onBack }) {
@@ -241,8 +241,8 @@ export default function Store({ onBack }) {
           <h1 className="font-orbitron text-lg font-bold text-white tracking-wider">SKIN STORE</h1>
           <p className="text-[11px] text-white/30">
             {native
-              ? 'Unlock comet skins with in-app purchases'
-              : 'Unlock comet skins with real-money purchases'}
+              ? 'Unlock camouflage skins with in-app purchases'
+              : 'Unlock camouflage skins with real-money purchases'}
           </p>
         </div>
         {native && (
@@ -286,7 +286,7 @@ export default function Store({ onBack }) {
           <>
             {/* ── SKIN STORE ── */}
             <section>
-              <div className="font-orbitron text-[10px] tracking-[0.3em] text-white/35 mb-4">COMET SKINS</div>
+              <div className="font-orbitron text-[10px] tracking-[0.3em] text-white/35 mb-4">CAMOUFLAGE SKINS</div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {SKINS.map((skin) => (
                   <SkinCard

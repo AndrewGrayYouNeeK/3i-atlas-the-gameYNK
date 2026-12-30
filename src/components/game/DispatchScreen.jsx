@@ -50,7 +50,7 @@ export default function DispatchScreen({ onContinue }) {
         </motion.div>
 
         <div className="font-orbitron text-[9px] tracking-[0.4em] mb-3" style={{ color: 'rgba(125,211,252,0.75)' }}>
-          RECON COMPLETE
+          REPTILIAN DISPATCH
         </div>
         <h2
           className="font-orbitron text-3xl sm:text-4xl font-black text-white mb-3"
@@ -59,8 +59,8 @@ export default function DispatchScreen({ onContinue }) {
           Send 3I/ATLAS
         </h2>
         <p className="text-sm leading-relaxed mb-8 max-w-md mx-auto" style={{ color: 'rgba(255,255,255,0.58)', fontFamily: "'Exo 2',sans-serif" }}>
-          {'\'Oumuamua has left the solar system. Earth is scoped. The scout is gone — now the real hull goes in.'}
-          {' Earth sits in the background, and they are watching. Stay undetected.'}
+          {'\'Oumuamua scoped Earth. Now the reptilian crew goes in under comet ice.'}
+          {' Stay hidden from human telescopes. Scan for starseeds. Do not confirm the visit.'}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-left">
@@ -75,7 +75,7 @@ export default function DispatchScreen({ onContinue }) {
             <Rocket className="w-5 h-5 mb-2" style={{ color: '#c4b5fd' }} />
             <div className="font-orbitron text-[10px] mb-1" style={{ color: '#c4b5fd' }}>3I / ATLAS</div>
             <p className="text-[11px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
-              Infiltration hull. Same mind, new ice. Do not confirm the first visit.
+              Crew hull under ice. Hide from the watchers. Harvest starseeds. Leave as a catalog number.
             </p>
           </div>
         </div>

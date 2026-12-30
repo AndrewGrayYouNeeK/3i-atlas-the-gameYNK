@@ -125,6 +125,33 @@ export default function CampaignHUD({ hud, stage, desktop = false, wide = false,
     </>
   );
 
+  const seedNeed = hud.starseedsNeed || 0;
+  const seedFound = hud.starseedsFound || 0;
+  const starseedBlock = seedNeed > 0 ? (
+    <div className="mt-2">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-orbitron text-[9px] tracking-[0.18em] text-emerald-300/70">STARSEEDS</span>
+        <span className="font-orbitron text-[11px] font-bold text-emerald-200">
+          {seedFound}/{seedNeed}
+        </span>
+      </div>
+      <div className="mt-1 h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(52,211,153,0.12)' }}>
+        <div
+          className="h-full rounded-full"
+          style={{
+            width: `${Math.min(100, (seedFound / Math.max(1, seedNeed)) * 100)}%`,
+            background: hud.nearStarseed ? '#6ee7b7' : '#34d399',
+          }}
+        />
+      </div>
+      {hud.nearStarseed && (hud.scanProgress || 0) > 0.02 && (
+        <div className="mt-1 font-orbitron text-[8px] tracking-wider text-emerald-200/80">
+          SCANNING {Math.round((hud.scanProgress || 0) * 100)}%
+        </div>
+      )}
+    </div>
+  ) : null;
+
   const watchTags = (
     <div className="mt-1.5 flex flex-wrap gap-1">
       {(hud.watchedBy || []).length === 0 && (
@@ -139,6 +166,11 @@ export default function CampaignHUD({ hud, stage, desktop = false, wide = false,
       {hud.imageHot && <span className="font-orbitron text-[8px] tracking-wider text-orange-200">IMAGING {hud.imageLeft.toFixed(1)}s</span>}
       {!hud.imageHot && stage.mechanic === 'mars' && (
         <span className="font-orbitron text-[8px] tracking-wider text-white/35">NEXT FRAME {hud.imageLeft.toFixed(0)}s</span>
+      )}
+      {hud.nearStarseed && (
+        <span className="font-orbitron text-[8px] tracking-wider px-1.5 py-0.5 rounded-md" style={{ color: '#a7f3d0', background: 'rgba(52,211,153,0.15)', border: '1px solid rgba(52,211,153,0.35)' }}>
+          SEED SIGNAL
+        </span>
       )}
     </div>
   );
@@ -166,6 +198,7 @@ export default function CampaignHUD({ hud, stage, desktop = false, wide = false,
                   style={{ background: `linear-gradient(90deg, #34d399, ${color})` }}
                 />
               </div>
+              {starseedBlock}
               {watchTags}
             </div>
             <div className="px-4 py-3 grid gap-x-5 gap-y-2 content-center" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
@@ -227,21 +260,8 @@ export default function CampaignHUD({ hud, stage, desktop = false, wide = false,
                 style={{ background: `linear-gradient(90deg, #34d399, ${color})` }}
               />
             </div>
-            <div className="mt-1.5 flex flex-wrap gap-1">
-              {(hud.watchedBy || []).length === 0 && (
-                <span className="font-orbitron text-[8px] tracking-widest text-white/30">NO ACTIVE LOCK</span>
-              )}
-              {(hud.watchedBy || []).map((name) => (
-                <span key={name} className="font-orbitron text-[8px] tracking-wider px-1.5 py-0.5 rounded-md" style={{ color: '#fecaca', background: 'rgba(248,113,113,0.15)', border: '1px solid rgba(248,113,113,0.3)' }}>
-                  {name}
-                </span>
-              ))}
-              {hud.occulted && <span className="font-orbitron text-[8px] tracking-wider text-amber-200/80">EARTH BLIND</span>}
-              {hud.imageHot && <span className="font-orbitron text-[8px] tracking-wider text-orange-200">IMAGING {hud.imageLeft.toFixed(1)}s</span>}
-              {!hud.imageHot && stage.mechanic === 'mars' && (
-                <span className="font-orbitron text-[8px] tracking-wider text-white/35">NEXT FRAME {hud.imageLeft.toFixed(0)}s</span>
-              )}
-            </div>
+            {starseedBlock}
+            {watchTags}
           </div>
 
           <div

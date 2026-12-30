@@ -41,7 +41,7 @@ export default function EndgameScreen({ totalScore, onRestart }) {
 
         <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }}>
           <div className="font-orbitron text-[9px] tracking-[0.4em] mb-3" style={{ color: 'rgba(167,139,250,0.7)' }}>
-            HYPERBOLIC EXIT
+            HYPERBOLIC EXIT · CREW INTACT
           </div>
           <h2 className="font-orbitron text-4xl font-black text-white mb-2"
             style={{ textShadow: '0 0 40px rgba(160,80,255,0.8)' }}>
@@ -51,7 +51,7 @@ export default function EndgameScreen({ totalScore, onRestart }) {
             Final Score: <span className="font-bold text-violet-300">{totalScore.toLocaleString()}</span>
           </p>
           <p className="text-sm leading-relaxed mb-10 max-w-md mx-auto" style={{ color: 'rgba(255,255,255,0.55)', fontFamily: "'Exo 2',sans-serif" }}>
-            3I/ATLAS cleared the last survey still wearing a comet. The public file says interstellar object, perihelion near 1.36 AU, outbound forever. The ship log says the disguise held. The solar system is behind you.
+            The reptiles cleared the last survey still wearing a comet. Earth’s file says interstellar object, outbound forever. The crew log says the disguise held — and the starseeds ride with you. The solar system is behind you.
           </p>
         </motion.div>
 
@@ -72,7 +72,7 @@ export default function EndgameScreen({ totalScore, onRestart }) {
                   <Eye className="w-7 h-7 mb-3" style={{ color: '#fbbf24' }} />
                   <div className="font-orbitron text-sm font-bold mb-2" style={{ color: '#fbbf24' }}>REVEAL YOURSELF</div>
                   <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: "'Exo 2',sans-serif" }}>
-                    Drop the ice-and-dust disguise. Let humanity see the truth. The ancient guardian unveils.
+                    Drop the ice. Let the watchers see the reptilian hull — and know why their starseeds answered the dark.
                   </p>
                 </motion.button>
 
@@ -86,7 +86,7 @@ export default function EndgameScreen({ totalScore, onRestart }) {
                   <EyeOff className="w-7 h-7 mb-3" style={{ color: '#38bdf8' }} />
                   <div className="font-orbitron text-sm font-bold mb-2" style={{ color: '#38bdf8' }}>VANISH FOREVER</div>
                   <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: "'Exo 2',sans-serif" }}>
-                    Dim the coma. Slip into the void. Humanity will never know.
+                    Dim the coma. Slip into the void with the harvested starseeds. Humanity keeps a catalog number.
                   </p>
                 </motion.button>
               </div>
@@ -101,9 +101,8 @@ export default function EndgameScreen({ totalScore, onRestart }) {
                     <span className="font-orbitron text-xs" style={{ color: '#fbbf24' }}>THE REVELATION</span>
                   </div>
                   <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', fontFamily: "'Exo 2',sans-serif" }}>
-                    The icy shell dissolves into light. Humanity's satellites capture something that is not a rock —
-                    a visitor, blazing against the Sun. For 11 seconds, every telescope on Earth points upward.
-                    Then you are gone, leaving only light.
+                    The icy shell dissolves. Earth’s satellites catch a craft that is not a rock — reptilian geometry against the Sun.
+                    For 11 seconds every telescope points upward. Then you are gone, starseeds secured, leaving only light and arguments.
                   </p>
                 </div>
               ) : (
@@ -114,9 +113,8 @@ export default function EndgameScreen({ totalScore, onRestart }) {
                     <span className="font-orbitron text-xs" style={{ color: '#38bdf8' }}>THE VANISHING</span>
                   </div>
                   <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)', fontFamily: "'Exo 2',sans-serif" }}>
-                    The comet trail dims. The ion stream fades. Atlas becomes the void between stars — omnipresent,
-                    invisible, eternal. Humanity will search for that strange comet for centuries. And in that silence,
-                    Atlas watches still.
+                    The comet trail dims. The ion stream fades. The crew becomes the void between stars — omnipresent,
+                    invisible, eternal. Humans will hunt that strange comet for centuries. In that silence the reptiles — and their starseeds — endure.
                   </p>
                 </div>
               )}

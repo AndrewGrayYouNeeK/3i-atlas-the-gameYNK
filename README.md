@@ -1,20 +1,21 @@
 # Atlas™ — The Game
 
-A strategic stealth campaign. You are **3I/ATLAS™** — discovered 1 July 2025 and filed as an interstellar comet. Keep that disguise intact while observatories and probes watch the real trajectory.
+A strategic stealth campaign. You are the **reptilian crew** of **3I/ATLAS™** — a disguised comet-ship humans filed as an interstellar object on 1 July 2025. Stay hidden from Earth’s telescopes, keep looking like a natural comet, and scan the planet for starseeds.
 
 ## About
 
-The public record is the timeline: ATLAS at Río Hurtado, Hubble and JWST, the Mars passage, solar conjunction, perihelion near 1.36 AU, the post-perihelion fade, the Jupiter region, and the hyperbolic exit. The ship log is the game. Coma, tail, brightness, and non-gravitational acceleration each have a band a comet is allowed to occupy. Leave it while someone is looking and suspicion climbs.
+The public record is the timeline: ATLAS at Río Hurtado, Hubble and JWST, the Mars passage, solar conjunction, perihelion near 1.36 AU, the post-perihelion fade, the Jupiter region, and the hyperbolic exit. The classified crew log is the game. Coma, tail, brightness, and non-gravitational acceleration each have a band a comet is allowed to occupy. Leave it while someone is looking and suspicion climbs. Hold Scan near emerald signals to lock starseeds without breaking cover.
 
 ## Features
 
-- Eight stages along the 2025–2026 trajectory, each with its own watchers and objective
+- Eight stages along the 2025–2026 trajectory, each with its own watchers, starseed quota, and objective
 - Disguise meters: coma, ion/dust tail, trajectory anomaly, spectrum, A1 jet window, ephemeris
-- Briefings split into public record and classified ship log
+- Briefings split into Earth’s public record and a classified reptilian crew log
+- Starseed scan: hold Scan near emerald signals to lock star-origin souls
 - Suspicion / detection that ends the run at 100%
 - 3 difficulty modes: Easy, Medium, Hard
 - Mouse, keyboard, and touch controls
-- Leaderboard, achievements, and comet skins (optional accounts)
+- Leaderboard, achievements, and camouflage skins (optional accounts)
 
 ## Controls
 
@@ -24,6 +25,7 @@ The public record is the timeline: ATLAS at Río Hurtado, Hubble and JWST, the M
 | Dim coma | Q |
 | Vent coma brighter | E |
 | Align tail / tumble ion tail | R |
+| Scan for starseeds | T |
 | Burn (raises anomaly, can leak radio) | Shift |
 | Spectrum mix (follow-up stage) | 1 CO₂, 2 H₂O, 3 Dust |
 | One allowed outburst (morning-sky stage) | F |
@@ -31,14 +33,14 @@ The public record is the timeline: ATLAS at Río Hurtado, Hubble and JWST, the M
 
 ## Stages
 
-1. **Río Hurtado** — 1 July 2025. Be catalogued by the ATLAS survey as a comet.
-2. **The Follow-Up** — Hubble, JWST, and the ground. Hide the hull. Feed JWST a CO₂-rich spectrum.
-3. **Mars Passage** — early October 2025. Ride the corridor. Do not maneuver while orbiters image.
-4. **Solar Conjunction** — late October 2025. Earth is blind. Coronagraphs are not. Keep the ephemeris clean.
-5. **Perihelion** — around 29 October 2025, about 1.36 AU. Hold non-gravitational A1 in the natural jet window.
-6. **Morning Sky** — fade on the published brightness curve. One outburst, not two.
-7. **Jupiter Passage** — around March 2026. Ragged ion tail, radio silence, stay in the flyby band.
-8. **Departure** — go quiet and cross the line.
+1. **Río Hurtado** — 1 July 2025. Be catalogued as a comet and lock the first starseed.
+2. **The Follow-Up** — Hubble, JWST, and the ground. Hide the hull, feed JWST a CO₂-rich spectrum, harvest two starseeds.
+3. **Mars Passage** — early October 2025. Ride the corridor. Do not maneuver while orbiters image. Lock one starseed echo.
+4. **Solar Conjunction** — late October 2025. Earth is blind. Coronagraphs are not. Keep the ephemeris clean and Scan while the watchers cannot look.
+5. **Perihelion** — around 29 October 2025, about 1.36 AU. Hold non-gravitational A1 in the natural jet window and claim one starseed.
+6. **Morning Sky** — fade on the published brightness curve. One outburst, not two. Lock two dawn-sky starseeds.
+7. **Jupiter Passage** — around March 2026. Ragged ion tail, radio silence, stay in the flyby band, lock one relay seed.
+8. **Departure** — go quiet, lock the last starseeds, and cross the line.
 
 Placeholder Supabase values are enough to play offline. Auth, leaderboard, and the store need a real project.
 

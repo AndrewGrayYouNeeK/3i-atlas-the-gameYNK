@@ -90,6 +90,7 @@ export class CampaignEngine {
       comaUp: Boolean(A.comaUp || k.e),
       comaDown: Boolean(A.comaDown || k.q),
       vent: Boolean(A.vent || k.r),
+      scan: Boolean(A.scan || k.t),
       burn: Boolean(A.burn || k.shift),
       outburst: Boolean(A.outburst || k.f),
       spec,

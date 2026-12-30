@@ -23,15 +23,15 @@ export default function PostRunStatsScreen({ stats, onPlayAgain, onNextLevel, on
         className="w-full max-w-md rounded-3xl p-6"
         style={{ background: 'rgba(8,4,20,0.98)', border: '1px solid rgba(167,139,250,0.2)', boxShadow: '0 32px 80px rgba(0,0,0,0.9)' }}
       >
-        <div className="font-orbitron text-[9px] tracking-[0.35em] text-center mb-2" style={{ color: 'rgba(167,139,250,0.7)' }}>RUN REPORT</div>
-        <h2 className="font-orbitron text-2xl text-center text-white mb-6">Mission Debrief</h2>
+        <div className="font-orbitron text-[9px] tracking-[0.35em] text-center mb-2" style={{ color: 'rgba(167,139,250,0.7)' }}>CREW RUN REPORT</div>
+        <h2 className="font-orbitron text-2xl text-center text-white mb-6">Pass Debrief</h2>
 
         <div className="grid grid-cols-2 gap-3 mb-4">
           {[
             ['Score', stats?.score?.toLocaleString() || '0'],
-            ['Detection', `${(stats?.detection || 0).toFixed(1)}%`],
+            ['Suspicion', `${(stats?.detection || 0).toFixed(1)}%`],
             ['Stealth', grade],
-            ['Cover', `${Math.round(stats?.cover ?? Math.max(0, 100 - (stats?.detection || 0)))}%`],
+            ['Starseeds', `${stats?.starseedsFound ?? 0}/${stats?.starseedsNeed ?? 0}`],
           ].map(([label, value]) => (
             <div key={label} className="rounded-2xl p-3 text-center" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
               <div className="font-orbitron text-lg text-white">{value}</div>
@@ -41,9 +41,9 @@ export default function PostRunStatsScreen({ stats, onPlayAgain, onNextLevel, on
         </div>
 
         <div className="rounded-2xl p-4 mb-5" style={{ background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.18)' }}>
-          <div className="font-orbitron text-[9px] mb-1" style={{ color: '#c4b5fd' }}>Stealth Rating</div>
+          <div className="font-orbitron text-[9px] mb-1" style={{ color: '#c4b5fd' }}>Disguise Rating</div>
           <div className="text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            {grade === 'S' ? 'The file says comet. Nothing else.' : grade === 'A' ? 'Disguise held, with a few nervous minutes.' : grade === 'B' ? 'You made it. Some instruments are still arguing.' : 'They have a picture that does not look like ice.'}
+            {grade === 'S' ? 'Earth’s file says comet. The crew and the starseeds stay invisible.' : grade === 'A' ? 'Disguise held. A few nervous minutes — and the seeds are aboard.' : grade === 'B' ? 'You made it. Some instruments are still arguing. Seeds secured.' : 'They have a picture that does not look like ice. Next pass: quieter.'}
           </div>
         </div>
 

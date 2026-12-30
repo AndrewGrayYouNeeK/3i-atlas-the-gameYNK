@@ -16,32 +16,32 @@ import { FooterCluster } from '@/components/navigation/SiteFooter.jsx';
 const TUTORIAL_STEPS_DESKTOP = [
   {
     icon: '☄️',
-    title: 'You are 3I/ATLAS™',
-    desc: 'Discovered 1 July 2025, you are filed as an interstellar comet. The ship underneath has to keep that story intact from Chile to the edge of the system.',
-    tip: 'Each stage is a real beat on the 2025–2026 trajectory',
+    title: 'You are the reptilian crew',
+    desc: '3I/ATLAS™ is your ship in ice clothing. Humans filed you as an interstellar comet on 1 July 2025. Keep that story intact — and hunt the starseeds scattered on Earth.',
+    tip: 'Player = reptiles. Watchers = humans. Prize = starseeds.',
   },
   {
     icon: '🌫️',
-    title: 'The disguise',
-    desc: 'Hold Q to dim the coma, E to vent it brighter, R to align the tail with the solar wind. You can also click and hold the Dim, Vent and Align tail buttons with the mouse. The green band on a meter is what a comet is allowed to look like.',
+    title: 'Look like a comet',
+    desc: 'Hold Q to dim the coma, E to vent it brighter, R to align the tail with the solar wind. You can also click and hold Dim, Vent and Align tail. Green bands are what Earth astronomers will accept.',
     tip: 'Too faint and they see the hull. Too bright and you are an engine.',
   },
   {
     icon: '🛰️',
-    title: 'They are already looking',
+    title: 'Hide from human eyes',
     desc: 'Suspicion climbs when a telescope, orbiter, spectrometer, or coronagraph sees you outside the band. It falls when you look natural, or when the Sun hides you.',
     tip: 'Hit 100% and the disguise is over',
   },
   {
-    icon: '🧭',
-    title: 'Trajectory',
-    desc: 'Steer with WASD or the arrow keys, or click and drag anywhere on the sky with the mouse. Hard turns and Shift burns raise trajectory anomaly and, near Jupiter, a radio leak. Coast while a camera is on you. Correct in the gaps.',
-    tip: 'Non-gravitational acceleration is allowed only inside the jet window',
+    icon: '✨',
+    title: 'Scan for starseeds',
+    desc: 'Hold T, or click and hold Scan, near an emerald glow to lock a starseed. Each stage needs its seed quota before you can finish the pass.',
+    tip: 'Stay in disguise while you collect. Steer with WASD, arrows, or mouse drag.',
   },
   {
     icon: '📅',
     title: 'The timeline',
-    desc: 'Discovery, Hubble and JWST, the Mars passage, solar conjunction, perihelion near 1.36 AU, the morning recovery, Jupiter, then departure. The briefings separate the public record from the ship log.',
+    desc: 'Discovery, Hubble and JWST, Mars, solar conjunction, perihelion, morning sky, Jupiter, departure. Briefings split Earth’s public record from your classified crew log.',
     tip: 'Esc pauses at any time. Read the stage before you engage.',
   },
 ];
@@ -52,6 +52,7 @@ const DESKTOP_KEYS = [
   ['Q', 'Dim'],
   ['E', 'Vent'],
   ['R', 'Align tail'],
+  ['T', 'Scan'],
   ['Shift', 'Burn'],
   ['1 2 3', 'Spectrum'],
   ['F', 'Outburst'],
@@ -61,32 +62,32 @@ const DESKTOP_KEYS = [
 const TUTORIAL_STEPS_TOUCH = [
   {
     icon: '☄️',
-    title: 'You are 3I/ATLAS™',
-    desc: 'Discovered 1 July 2025, you are filed as an interstellar comet. The ship underneath has to keep that story intact from Chile to the edge of the system.',
-    tip: 'Each stage is a real beat on the 2025–2026 trajectory',
+    title: 'You are the reptilian crew',
+    desc: '3I/ATLAS™ is your ship in ice clothing. Humans filed you as an interstellar comet on 1 July 2025. Keep that story intact — and hunt the starseeds scattered on Earth.',
+    tip: 'Player = reptiles. Watchers = humans. Prize = starseeds.',
   },
   {
     icon: '🌫️',
-    title: 'The disguise',
-    desc: 'Use Dim to thin the coma, Vent to brighten it, and Align Tail to keep the ion trail antisunward. The green band on a meter is what a comet is allowed to look like.',
+    title: 'Look like a comet',
+    desc: 'Use Dim to thin the coma, Vent to brighten it, and Align Tail to keep the ion trail antisunward. Green bands are what Earth astronomers will accept.',
     tip: 'Too faint and they see the hull. Too bright and you are an engine.',
   },
   {
     icon: '🛰️',
-    title: 'They are already looking',
-    desc: 'Suspicion climbs when a telescope, orbiter, spectrometer, or coronagraph sees you outside the band. It falls when you look natural, or when the Sun hides you.',
-    tip: 'Hit 100% and the disguise is over',
+    title: 'Hide from human eyes',
+    desc: 'Telescopes, orbiters, spectrometers, and coronagraphs are watching. Suspicion hits 100% and the disguise is over.',
+    tip: 'Coast while locked. Correct in the gaps. Use solar glare when you can.',
   },
   {
-    icon: '🧭',
-    title: 'Trajectory',
-    desc: 'Steer with the on-screen joystick. Hard turns and Burn raise trajectory anomaly and, near Jupiter, a radio leak. Coast while a camera is on you. Correct in the gaps.',
-    tip: 'Non-gravitational acceleration is allowed only inside the jet window',
+    icon: '✨',
+    title: 'Scan for starseeds',
+    desc: 'Emerald glows mark star-origin souls on Earth. Hold Scan near a signal to lock it. Each stage needs its starseed quota before the gate opens.',
+    tip: 'Stay hidden while you collect. The meters still have to look like a natural comet.',
   },
   {
     icon: '📅',
     title: 'The timeline',
-    desc: 'Discovery, Hubble and JWST, the Mars passage, solar conjunction, perihelion near 1.36 AU, the morning recovery, Jupiter, then departure. The briefings separate the public record from the ship log.',
+    desc: 'Discovery, Hubble and JWST, Mars, solar conjunction, perihelion, morning sky, Jupiter, departure. Briefings split Earth’s public record from your classified crew log.',
     tip: 'Read the stage before you engage',
   },
 ];
@@ -249,7 +250,7 @@ export default function MainMenu({ onStartGame }) {
             <span style={{ color: 'rgba(200,180,255,0.45)' }}>YouNeeK™</span>
           </div>
           <p className="text-sm text-white/50 mt-2 max-w-md mx-auto leading-relaxed">
-            You are 3I/ATLAS™. To the sky you are an interstellar comet. Keep the coma, the tail, and the trajectory boring — from the night you are discovered until you leave the solar system.
+            You are the reptilian crew of 3I/ATLAS™ — a disguised alien ship. Stay hidden from Earth’s telescopes, look like a natural comet, and scan the planet for starseeds.
           </p>
         </motion.div>
 
@@ -473,7 +474,8 @@ export default function MainMenu({ onStartGame }) {
           <AchievementsPanel achievements={achievements} />
         </div>
 
-        {/* Bottom hint bar */}
+        {/* Bottom hint bar — desktop keyboard only */}
+        {!touchUi && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -485,6 +487,7 @@ export default function MainMenu({ onStartGame }) {
             { icon: 'Q', label: 'DIM COMA' },
             { icon: 'E', label: 'VENT' },
             { icon: 'R', label: 'ALIGN TAIL' },
+            { icon: 'T', label: 'SCAN SEEDS' },
           ].map(h => (
             <div key={h.label} className="flex items-center gap-1.5">
               <span className="font-orbitron text-[8px] px-1.5 py-0.5 rounded bg-white/8 border border-white/12 text-white/50">{h.icon}</span>
@@ -492,6 +495,7 @@ export default function MainMenu({ onStartGame }) {
             </div>
           ))}
         </motion.div>
+        )}
 
         <FooterCluster className="mt-4 mb-2" />
       </div>

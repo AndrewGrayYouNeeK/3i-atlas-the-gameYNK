@@ -284,6 +284,43 @@ function drawPlanet(ctx, body, sun, t) {
   }
 }
 
+function drawStarseeds(ctx, run, t) {
+  const marks = run.starseedMarks || [];
+  if (!marks.length) return;
+  ctx.save();
+  for (const mark of marks) {
+    if (mark.collected) continue;
+    const pulse = 0.55 + 0.45 * Math.sin(t * 3.2 + mark.id);
+    const near = Math.hypot(run.x - mark.x, run.y - mark.y) < (mark.r || 100);
+    const r = 10 + pulse * 6 + (near ? 4 : 0);
+    const glow = ctx.createRadialGradient(mark.x, mark.y, 2, mark.x, mark.y, r * 3.2);
+    glow.addColorStop(0, `rgba(180, 255, 220, ${0.55 + pulse * 0.35})`);
+    glow.addColorStop(0.35, `rgba(52, 211, 153, ${0.35 + pulse * 0.2})`);
+    glow.addColorStop(1, 'rgba(16, 80, 60, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(mark.x, mark.y, r * 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = near ? 'rgba(167, 243, 208, 0.85)' : 'rgba(110, 231, 183, 0.45)';
+    ctx.lineWidth = near ? 2.2 : 1.4;
+    ctx.beginPath();
+    ctx.arc(mark.x, mark.y, (mark.r || 100) * 0.42, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = `rgba(236, 253, 245, ${0.7 + pulse * 0.25})`;
+    ctx.beginPath();
+    ctx.arc(mark.x, mark.y, 3.5 + pulse, 0, Math.PI * 2);
+    ctx.fill();
+    if (near && run.scanProgress > 0.05) {
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(mark.x, mark.y, 18, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * run.scanProgress);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
 function drawGuides(ctx, stage) {
   ctx.save();
   for (const g of stage.guides || []) {
@@ -527,6 +564,7 @@ export function renderFrame(ctx, canvas, view, run, visuals) {
     if (body.type === 'sun') continue;
     drawPlanet(ctx, body, stage.sun, view.t);
   }
+  drawStarseeds(ctx, run, view.t);
   for (const obs of run.observers) drawCone(ctx, obs);
   drawParticles(ctx, visuals.dust, '255, 186, 120', 1);
   drawParticles(ctx, visuals.ion, '120, 190, 255', 1);

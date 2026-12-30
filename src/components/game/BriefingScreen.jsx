@@ -4,6 +4,7 @@ import { useTouchUi } from '@/lib/touchUi.js';
 export default function BriefingScreen({ stage, index, total, onEngage, onBack }) {
   const touchUi = useTouchUi();
   if (!stage) return null;
+  const seedsNeed = stage.starseedsNeed ?? (stage.starseeds?.length || 0);
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -20,6 +21,7 @@ export default function BriefingScreen({ stage, index, total, onEngage, onBack }
           </div>
         </div>
 
+        <div className="font-orbitron text-[11px] tracking-[0.35em] text-emerald-400/55 mb-1">REPTILIAN CREW · COMET DISGUISE</div>
         <div className="font-orbitron text-[11px] tracking-[0.35em] text-white/40 mb-2">{stage.dateLabel}</div>
         <h1 className="font-orbitron text-3xl sm:text-5xl font-black text-white leading-none mb-2" style={{ textShadow: `0 0 28px ${stage.accent || '#fff'}55` }}>
           {stage.name}
@@ -28,11 +30,11 @@ export default function BriefingScreen({ stage, index, total, onEngage, onBack }
 
         <div className="grid md:grid-cols-2 gap-3 mb-4">
           <div className="rounded-3xl p-4" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
-            <div className="font-orbitron text-[9px] tracking-[0.22em] text-sky-300/80 mb-2">PUBLIC RECORD</div>
+            <div className="font-orbitron text-[9px] tracking-[0.22em] text-sky-300/80 mb-2">PUBLIC RECORD · EARTH</div>
             <p className="text-sm leading-relaxed text-white/70">{stage.publicRecord}</p>
           </div>
           <div className="rounded-3xl p-4" style={{ background: 'rgba(120, 53, 15, 0.18)', border: '1px solid rgba(251, 191, 36, 0.22)' }}>
-            <div className="font-orbitron text-[9px] tracking-[0.22em] text-amber-200/80 mb-2">SHIP LOG · CLASSIFIED</div>
+            <div className="font-orbitron text-[9px] tracking-[0.22em] text-amber-200/80 mb-2">CREW LOG · CLASSIFIED</div>
             <p className="text-sm leading-relaxed text-amber-50/80">{stage.shipLog}</p>
           </div>
         </div>
@@ -40,6 +42,14 @@ export default function BriefingScreen({ stage, index, total, onEngage, onBack }
         <div className="rounded-3xl p-4 mb-4" style={{ background: 'rgba(5,6,16,0.65)', border: '1px solid rgba(255,255,255,0.08)' }}>
           <div className="font-orbitron text-[9px] tracking-[0.22em] text-white/40 mb-1">OBJECTIVE</div>
           <p className="text-sm text-white/85 mb-3">{stage.objective}</p>
+          {seedsNeed > 0 && (
+            <div className="mb-3 px-3 py-2 rounded-xl" style={{ background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)' }}>
+              <div className="font-orbitron text-[9px] tracking-[0.18em] text-emerald-300/80 mb-0.5">STARSEED TARGET</div>
+              <p className="text-[12px] text-emerald-50/80">
+                Lock {seedsNeed} starseed signal{seedsNeed === 1 ? '' : 's'} — hold Scan near the emerald glows. Star-origin souls on Earth are why you came.
+              </p>
+            </div>
+          )}
           <div className="font-orbitron text-[9px] tracking-[0.22em] text-white/40 mb-2">WHO IS LOOKING</div>
           <div className="flex flex-wrap gap-2">
             {stage.threats.map((threat) => (
@@ -76,7 +86,7 @@ export default function BriefingScreen({ stage, index, total, onEngage, onBack }
           className="w-full min-h-[48px] py-4 rounded-2xl font-orbitron text-sm tracking-[0.18em] text-white"
           style={{ background: 'linear-gradient(135deg,#7c3aed,#5b21b6)', boxShadow: '0 0 28px rgba(124,58,237,0.45)' }}
         >
-          ENGAGE DISGUISE
+          ENGAGE COMET DISGUISE
         </button>
         <p className="text-center text-[11px] text-white/30 mt-3">{stage.hint}</p>
       </div>
